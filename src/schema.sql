@@ -1,0 +1,55 @@
+CREATE TABLE IF NOT EXISTS categories (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(50) NOT NULL UNIQUE,
+  sort INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS goods (
+  id SERIAL PRIMARY KEY,
+  category_id INT NOT NULL REFERENCES categories(id),
+  name VARCHAR(100) NOT NULL,
+  price INT NOT NULL,
+  origin_price INT NOT NULL DEFAULT 0,
+  image VARCHAR(500) NOT NULL DEFAULT '',
+  sales INT NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS banners (
+  id SERIAL PRIMARY KEY,
+  title VARCHAR(50) NOT NULL,
+  color VARCHAR(20) NOT NULL DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  username VARCHAR(20) NOT NULL UNIQUE,
+  nickname VARCHAR(30) NOT NULL DEFAULT '',
+  password_hash VARCHAR(200) NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id),
+  status VARCHAR(20) NOT NULL DEFAULT 'pending',
+  total_price INT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id SERIAL PRIMARY KEY,
+  order_id INT NOT NULL REFERENCES orders(id) ON DELETE CASCADE,
+  goods_id INT NOT NULL REFERENCES goods(id),
+  goods_name VARCHAR(100) NOT NULL,
+  goods_price INT NOT NULL,
+  quantity INT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  id SERIAL PRIMARY KEY,
+  user_id INT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  goods_id INT NOT NULL REFERENCES goods(id),
+  quantity INT NOT NULL DEFAULT 1,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (user_id, goods_id)
+);
