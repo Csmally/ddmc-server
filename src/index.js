@@ -7,6 +7,7 @@ const goodsRouter = require('./routes/goods')
 const authRouter = require('./routes/auth')
 const ordersRouter = require('./routes/orders')
 const cartRouter = require('./routes/cart')
+const trackRouter = require('./routes/track')
 
 const app = express()
 
@@ -20,6 +21,8 @@ app.use('/api/goods', goodsRouter)
 app.use('/api/auth', authRouter)
 app.use('/api/orders', ordersRouter)
 app.use('/api/cart', cartRouter)
+// 埋点上报端点：与 SDK 默认上报地址（http://127.0.0.1:3000/track）一致，不走 /api 前缀
+app.use('/track', trackRouter)
 
 // 404
 app.use((req, res) => {

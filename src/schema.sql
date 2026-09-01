@@ -53,3 +53,15 @@ CREATE TABLE IF NOT EXISTS cart_items (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   UNIQUE (user_id, goods_id)
 );
+
+-- 埋点事件（@ddmc/track-runtime 上报，契约见 ddmc-track README）
+CREATE TABLE IF NOT EXISTS track_events (
+  id BIGSERIAL PRIMARY KEY,
+  event_type VARCHAR(50) NOT NULL,
+  event_path VARCHAR(500) NOT NULL,
+  payload JSONB NOT NULL DEFAULT '{}',
+  event_time TIMESTAMPTZ NOT NULL DEFAULT now(),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  platform VARCHAR(30) NOT NULL DEFAULT '',
+  uid VARCHAR(50)
+);
